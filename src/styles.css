@@ -199,7 +199,7 @@ body {
 .slide {
   position: absolute;
   inset: 0;
-  padding: 28px 48px;
+  padding: 18px 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -218,7 +218,7 @@ body {
 
 .slide-inner {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: auto;
 }
 
@@ -268,9 +268,9 @@ body {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(44px, 5.2vw, 68px);
+  font-size: clamp(48px, 5.6vw, 74px);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.035em;
   color: var(--ink);
   margin-bottom: 18px;
@@ -278,12 +278,12 @@ body {
 
 .slide-title {
   font-family: var(--font-display);
-  font-size: clamp(34px, 4vw, 52px);
+  font-size: clamp(38px, 4.4vw, 58px);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--ink);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .accent {
@@ -295,8 +295,8 @@ body {
 }
 
 .big-lead {
-  font-size: clamp(19px, 2vw, 24px);
-  line-height: 1.45;
+  font-size: clamp(21px, 2.3vw, 27px);
+  line-height: 1.42;
   color: var(--ink-secondary);
   max-width: 36ch;
   font-weight: 400;
@@ -304,15 +304,15 @@ body {
 
 .two-col {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.02fr 0.98fr;
   gap: 44px;
   align-items: center;
 }
 
 .centered-header {
   text-align: center;
-  max-width: 780px;
-  margin: 0 auto 36px;
+  max-width: 840px;
+  margin: 0 auto 32px;
 }
 
 .centered-header .big-lead {
@@ -322,23 +322,24 @@ body {
 
 /* ---------- SLIDE 1: CAPA ---------- */
 .team-strip {
-  margin-top: 34px;
+  margin-top: 30px;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border-radius: var(--radius-pill);
+  gap: 12px;
+  padding: 12px 20px;
+  border-radius: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  font-size: 14px;
+  font-size: 15.5px;
+  line-height: 1.45;
   color: var(--ink-secondary);
   font-weight: 500;
 }
 
 .phones-fan {
   position: relative;
-  height: 500px;
+  height: 585px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -346,8 +347,8 @@ body {
 
 .phone-frame {
   background: #141715;
-  padding: 9px;
-  border-radius: 34px;
+  padding: 10px;
+  border-radius: 38px;
   box-shadow: var(--shadow-phone);
   border: 1px solid rgba(255, 255, 255, 0.14);
   overflow: hidden;
@@ -357,21 +358,21 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 25px;
+  border-radius: 28px;
   background: #ffffff;
 }
 
 .phone-frame.main {
-  width: 244px;
+  width: 286px;
   z-index: 3;
   animation: floatSlow 5s ease-in-out infinite;
 }
 
 .phone-frame.left {
   position: absolute;
-  width: 196px;
-  left: 16px;
-  top: 46px;
+  width: 232px;
+  left: 6px;
+  top: 42px;
   transform: rotate(-7deg);
   z-index: 2;
   animation: floatLeft 6s ease-in-out infinite;
@@ -379,9 +380,9 @@ body {
 
 .phone-frame.right {
   position: absolute;
-  width: 196px;
-  right: 16px;
-  bottom: 24px;
+  width: 232px;
+  right: 6px;
+  bottom: 18px;
   transform: rotate(7deg);
   z-index: 2;
   animation: floatRight 5.6s ease-in-out infinite;
@@ -406,17 +407,17 @@ body {
 .feature-pills {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 28px;
+  gap: 16px;
+  margin-top: 26px;
 }
 
 .feature-pill-btn {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
   width: 100%;
   text-align: left;
-  padding: 18px 22px;
+  padding: 20px 26px;
   border-radius: var(--radius-md);
   border: 2px solid var(--border);
   background: var(--surface);
@@ -438,9 +439,9 @@ body {
 }
 
 .feature-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 15px;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
   background: var(--green-100);
   color: var(--green-600);
   display: grid;
@@ -457,14 +458,14 @@ body {
 
 .feature-pill-btn h3 {
   font-family: var(--font-display);
-  font-size: 21px;
+  font-size: 26px;
   font-weight: 800;
   color: var(--ink);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .feature-pill-btn p {
-  font-size: 16px;
+  font-size: 19px;
   color: var(--ink-secondary);
 }
 
@@ -472,11 +473,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .phone-showcase .phone-frame {
-  width: 266px;
+  width: 318px;
 }
 
 .phone-showcase img {
@@ -492,11 +493,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 9px 18px;
   border-radius: var(--radius-pill);
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink-secondary);
 }
@@ -549,30 +550,30 @@ body {
 
 .eq-card h3 {
   font-family: var(--font-display);
-  font-size: 23px;
+  font-size: 26px;
   font-weight: 800;
   margin-bottom: 6px;
 }
 
 .eq-card p {
-  font-size: 16px;
+  font-size: 18.5px;
   color: var(--ink-secondary);
 }
 
 .eq-card.result p {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .eq-op {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: var(--surface);
   border: 1px solid var(--border);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
   color: var(--green-600);
   box-shadow: var(--shadow-sm);
@@ -590,9 +591,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 13px 22px;
+  padding: 14px 24px;
   border-radius: var(--radius-pill);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -642,18 +643,18 @@ body {
 
 .big-pillar h3 {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 25px;
   font-weight: 800;
   line-height: 1.2;
 }
 
 .big-pillar p {
-  font-size: 16.5px;
+  font-size: 18.5px;
   line-height: 1.45;
   color: var(--ink-secondary);
 }
 
-/* ---------- SLIDE 5: EXTENSÃO — PRAÇA VIVA EM CAMPO ---------- */
+/* ---------- SLIDE 5: EXTENSÃO · PRAÇA VIVA EM CAMPO ---------- */
 .extension-stage {
   display: grid;
   grid-template-columns: auto auto 1fr;
@@ -663,7 +664,7 @@ body {
 
 .entry-phone {
   position: relative;
-  width: 248px;
+  width: 296px;
 }
 
 .entry-phone .phone-frame {
@@ -823,14 +824,14 @@ body {
 
 .vf-pin-card h4 {
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: 22px;
   font-weight: 800;
   margin-bottom: 3px;
 }
 
 .vf-pin-card p {
-  font-size: 14.5px;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 16.5px;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* ---------- SLIDE 6: DUAS AÇÕES NATURAIS ---------- */
@@ -882,7 +883,7 @@ body {
 
 .action-head h3 {
   font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 29px;
   font-weight: 800;
 }
 
@@ -897,10 +898,10 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
-  font-size: 18px;
+  font-size: 20.5px;
   font-weight: 500;
   color: var(--ink);
-  padding: 12px 16px;
+  padding: 14px 18px;
   border-radius: 14px;
   background: var(--surface-muted);
 }
