@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praça Viva em Campo — T3.2 (RA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="deck-topbar">
+    <div class="brand-mark">
+      <div class="brand-icon">
+        <i data-lucide="leaf" width="18" height="18"></i>
+      </div>
+      <span class="brand-name">Praça Viva</span>
+      <span class="brand-tag">T3.2 · Realidade Aumentada</span>
+    </div>
+
+    <div class="topbar-controls">
+      <button id="timerBtn" class="timer-pill" title="Iniciar/pausar · Duplo clique reinicia (5 min)">
+        <i data-lucide="timer" width="15" height="15"></i>
+        <span id="timerDisplay">05:00</span>
+      </button>
+      <button id="fullscreenBtn" class="icon-btn" title="Tela cheia (F)">
+        <i data-lucide="maximize-2" width="16" height="16"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="deck-progress-track">
+    <div id="progressFill" class="deck-progress-fill"></div>
+  </div>
+
+  <!-- Palco dos Slides -->
+  <main class="deck-stage">
+
+    <!-- ================================================================
+         SLIDE 1: CAPA (Bloco 1 · ~1 min com Slide 2)
+         ================================================================ -->
+    <section class="slide is-active" data-slide="0">
+      <div class="slide-inner two-col">
+        <div>
+          <span class="eyebrow anim" style="--d: 40ms;">
+            <i data-lucide="trees" width="15" height="15"></i>
+            Foco do Sistema · T1 &amp; T2
+          </span>
+          <h1 class="hero-title anim" style="--d: 120ms;">
+            Praça Viva<br /><span class="accent">em Campo</span>
+          </h1>
+          <p class="big-lead anim" style="--d: 200ms;">
+            Gestão comunitária de praças e parques públicos — agora estendida com Realidade Aumentada.
+          </p>
+
+          <div class="team-strip anim" style="--d: 300ms;">
+            <i data-lucide="users" width="16" height="16" style="color: var(--green-600);"></i>
+            <span>Alice Guzas · Ana Luiza Romanini · Erik Vieira Suris · Guilherme Schneider Carvalho · Gustavo Fagundes Flores</span>
+          </div>
+        </div>
+
+        <div class="phones-fan anim zoom" style="--d: 180ms;">
+          <div class="phone-frame left">
+            <img src="../screens/06 · Detalhes da Praça.png" alt="Detalhes da Praça" />
+          </div>
+          <div class="phone-frame main">
+            <img src="../screens/02 · Eventos.png" alt="Eventos" />
+          </div>
+          <div class="phone-frame right">
+            <img src="../screens/09 · Registrar Denúncia.png" alt="Registrar Denúncia" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 2: O QUE O PRAÇA VIVA FAZ (Bloco 1 · ~1 min com Slide 1)
+         ================================================================ -->
+    <section class="slide" data-slide="1">
+      <div class="slide-inner two-col">
+        <div>
+          <span class="eyebrow anim" style="--d: 40ms;">
+            <i data-lucide="smartphone" width="15" height="15"></i>
+            Foco do Sistema
+          </span>
+          <h2 class="slide-title anim" style="--d: 100ms;">
+            O que o <span class="accent">Praça Viva</span> faz
+          </h2>
+
+          <div class="feature-pills">
+            <button class="feature-pill-btn is-active anim" style="--d: 160ms;" data-screen="../screens/02 · Eventos.png" data-caption="Eventos · Descoberta e inscrição">
+              <div class="feature-icon"><i data-lucide="calendar-days" width="24" height="24"></i></div>
+              <div>
+                <h3>Eventos</h3>
+                <p>Descobrir, criar e participar de atividades</p>
+              </div>
+            </button>
+
+            <button class="feature-pill-btn anim" style="--d: 220ms;" data-screen="../screens/06 · Detalhes da Praça.png" data-caption="Praças · Avaliações e próximos encontros">
+              <div class="feature-icon"><i data-lucide="map-pin" width="24" height="24"></i></div>
+              <div>
+                <h3>Praças e Parques</h3>
+                <p>Explorar espaços e consultar condições</p>
+              </div>
+            </button>
+
+            <button class="feature-pill-btn anim" style="--d: 280ms;" data-screen="../screens/07 · Comunidade.png" data-caption="Comunidade · Voluntários e colaboração">
+              <div class="feature-icon"><i data-lucide="heart-handshake" width="24" height="24"></i></div>
+              <div>
+                <h3>Comunidade</h3>
+                <p>Conectar voluntários e incentivar o cuidado</p>
+              </div>
+            </button>
+
+            <button class="feature-pill-btn anim" style="--d: 340ms;" data-screen="../screens/09 · Registrar Denúncia.png" data-caption="Denúncias · Registro e acompanhamento">
+              <div class="feature-icon"><i data-lucide="alert-triangle" width="24" height="24"></i></div>
+              <div>
+                <h3>Denúncias</h3>
+                <p>Registrar e acompanhar problemas urbanos</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="phone-showcase anim from-right" style="--d: 180ms;">
+          <div class="phone-frame">
+            <img id="archPreviewImg" src="../screens/02 · Eventos.png" alt="Tela do Praça Viva" />
+          </div>
+          <div class="caption-pill">
+            <i data-lucide="layers" width="15" height="15" style="color: var(--green-600);"></i>
+            <span id="archPreviewCaption">Eventos · Descoberta e inscrição</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 3: INTERFACE NATURAL — O QUE É RA (Bloco 2 · ~1 min com Slide 4)
+         ================================================================ -->
+    <section class="slide" data-slide="2">
+      <div class="slide-inner">
+        <div class="centered-header">
+          <span class="eyebrow blue anim" style="--d: 40ms;">
+            <i data-lucide="scan-eye" width="15" height="15"></i>
+            Interface Natural · Realidade Aumentada
+          </span>
+          <h2 class="slide-title anim" style="--d: 100ms;">
+            O mundo físico <span class="accent">como interface</span>
+          </h2>
+          <p class="big-lead anim" style="--d: 170ms;">
+            Sobrepõe informações digitais ao ambiente real, em tempo real, sem isolar o usuário.
+          </p>
+        </div>
+
+        <div class="ra-equation">
+          <div class="eq-card anim" style="--d: 220ms;">
+            <div class="eq-icon"><i data-lucide="trees" width="30" height="30"></i></div>
+            <h3>Ambiente Real</h3>
+            <p>A praça vista pela câmera</p>
+          </div>
+
+          <div class="eq-op anim zoom" style="--d: 280ms;">+</div>
+
+          <div class="eq-card anim" style="--d: 340ms;">
+            <div class="eq-icon blue"><i data-lucide="sparkles" width="30" height="30"></i></div>
+            <h3>Camada Digital</h3>
+            <p>Pins, dados e ações</p>
+          </div>
+
+          <div class="eq-op anim zoom" style="--d: 400ms;">=</div>
+
+          <div class="eq-card result anim zoom" style="--d: 460ms;">
+            <div class="eq-icon"><i data-lucide="scan-eye" width="30" height="30"></i></div>
+            <h3>Realidade Aumentada</h3>
+            <p>Interação situada no espaço</p>
+          </div>
+        </div>
+
+        <div class="ra-vs-rv anim" style="--d: 540ms;">
+          <div class="vs-pill">
+            <i data-lucide="glasses" width="18" height="18"></i>
+            <span><strong>RV</strong> substitui o mundo real</span>
+          </div>
+          <div class="vs-pill active">
+            <i data-lucide="check-circle-2" width="18" height="18"></i>
+            <span><strong>RA</strong> potencializa o estar na praça</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 4: 4 CARACTERÍSTICAS DA RA (Bloco 2 · ~1 min com Slide 3)
+         ================================================================ -->
+    <section class="slide" data-slide="3">
+      <div class="slide-inner">
+        <div class="centered-header">
+          <span class="eyebrow blue anim" style="--d: 40ms;">
+            <i data-lucide="compass" width="15" height="15"></i>
+            Características da RA
+          </span>
+          <h2 class="slide-title anim" style="--d: 100ms;">
+            Quatro pilares da <span class="accent">Realidade Aumentada</span>
+          </h2>
+        </div>
+
+        <div class="pillars-4">
+          <article class="big-pillar anim" style="--d: 160ms;">
+            <div class="big-pillar-icon"><i data-lucide="layers" width="28" height="28"></i></div>
+            <h3>Real + Virtual</h3>
+            <p>Combina o ambiente físico com elementos digitais no mesmo campo de visão.</p>
+          </article>
+
+          <article class="big-pillar anim" style="--d: 240ms;">
+            <div class="big-pillar-icon"><i data-lucide="map-pinned" width="28" height="28"></i></div>
+            <h3>Registro 3D</h3>
+            <p>Ancora marcadores digitais diretamente sobre objetos e pontos reais.</p>
+          </article>
+
+          <article class="big-pillar anim" style="--d: 320ms;">
+            <div class="big-pillar-icon"><i data-lucide="zap" width="28" height="28"></i></div>
+            <h3>Tempo Real</h3>
+            <p>Atualiza posições e informações instantaneamente conforme o movimento.</p>
+          </article>
+
+          <article class="big-pillar anim" style="--d: 400ms;">
+            <div class="big-pillar-icon"><i data-lucide="hand" width="28" height="28"></i></div>
+            <h3>Interação Direta</h3>
+            <p>Apontar e tocar no espaço reduz o esforço de navegar por menus e listas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 5: EXTENSÃO NO PRAÇA VIVA — EM CAMPO (Bloco 3 · ~1 min com Slide 6)
+         ================================================================ -->
+    <section class="slide" data-slide="4">
+      <div class="slide-inner">
+        <div class="centered-header" style="margin-bottom: 26px;">
+          <span class="eyebrow anim" style="--d: 40ms;">
+            <i data-lucide="camera" width="15" height="15"></i>
+            Extensão do Sistema · Praça Viva em Campo
+          </span>
+          <h2 class="slide-title anim" style="--d: 100ms;">
+            A câmera vira o <span class="accent">mapa vivo</span> da praça
+          </h2>
+        </div>
+
+        <div class="extension-stage">
+          <div class="entry-phone anim zoom" style="--d: 160ms;">
+            <div class="phone-frame">
+              <img src="../screens/06 · Detalhes da Praça.png" alt="Tela Detalhes da Praça com botão Explorar em RA" />
+            </div>
+            <div class="ar-launch-btn">
+              <i data-lucide="scan-eye" width="16" height="16"></i>
+              Explorar em RA
+            </div>
+          </div>
+
+          <div class="arrow-connector anim zoom" style="--d: 260ms;">
+            <i data-lucide="arrow-right" width="28" height="28"></i>
+          </div>
+
+          <div class="ar-viewfinder anim from-right" style="--d: 300ms;">
+            <div class="ar-scanline"></div>
+            <div class="vf-top">
+              <span class="vf-pill"><span class="live-dot"></span> Modo RA · Em Campo</span>
+              <span class="vf-pill"><i data-lucide="map-pin" width="14" height="14"></i> Pins no Ambiente</span>
+            </div>
+
+            <div class="vf-pins-grid">
+              <div class="vf-pin-card">
+                <div class="vf-pin-dot denuncia"><i data-lucide="alert-triangle" width="24" height="24"></i></div>
+                <div>
+                  <h4>Denúncias</h4>
+                  <p>Postes, lixo e danos</p>
+                </div>
+              </div>
+
+              <div class="vf-pin-card">
+                <div class="vf-pin-dot evento"><i data-lucide="calendar-heart" width="24" height="24"></i></div>
+                <div>
+                  <h4>Eventos</h4>
+                  <p>Atividades e vagas</p>
+                </div>
+              </div>
+
+              <div class="vf-pin-card">
+                <div class="vf-pin-dot voluntariado"><i data-lucide="heart-handshake" width="24" height="24"></i></div>
+                <div>
+                  <h4>Voluntariado</h4>
+                  <p>Mutirões e tarefas</p>
+                </div>
+              </div>
+
+              <div class="vf-pin-card">
+                <div class="vf-pin-dot comunidade"><i data-lucide="message-circle" width="24" height="24"></i></div>
+                <div>
+                  <h4>Comunidade</h4>
+                  <p>Fotos e comentários</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 6: DUAS AÇÕES EM CAMPO (Bloco 3 · ~1 min com Slide 5)
+         ================================================================ -->
+    <section class="slide" data-slide="5">
+      <div class="slide-inner">
+        <div class="centered-header" style="margin-bottom: 30px;">
+          <span class="eyebrow anim" style="--d: 40ms;">
+            <i data-lucide="sparkles" width="15" height="15"></i>
+            Como Funciona
+          </span>
+          <h2 class="slide-title anim" style="--d: 100ms;">
+            Duas interações <span class="accent">diretas no espaço</span>
+          </h2>
+        </div>
+
+        <div class="actions-duo">
+          <article class="action-card accent-border anim" style="--d: 180ms;">
+            <div class="action-head">
+              <div class="action-icon green"><i data-lucide="compass" width="28" height="28"></i></div>
+              <h3>Explorar e Agir</h3>
+            </div>
+            <ol class="action-steps">
+              <li><span class="step-badge">1</span><span>Aponta a câmera para a praça</span></li>
+              <li><span class="step-badge">2</span><span>Toca nos pins ancorados</span></li>
+              <li><span class="step-badge">3</span><span>Vê fotos, comentários e vagas</span></li>
+              <li><span class="step-badge">4</span><span>Inscreve-se, voluntaria-se ou acompanha</span></li>
+            </ol>
+          </article>
+
+          <article class="action-card anim" style="--d: 280ms;">
+            <div class="action-head">
+              <div class="action-icon amber"><i data-lucide="plus-circle" width="28" height="28"></i></div>
+              <h3>Registrar Denúncia</h3>
+            </div>
+            <ol class="action-steps">
+              <li><span class="step-badge amber">1</span><span>Aponta a câmera para o problema</span></li>
+              <li><span class="step-badge amber">2</span><span>Seleciona o ponto no ambiente</span></li>
+              <li><span class="step-badge amber">3</span><span>Informa categoria e detalhes</span></li>
+              <li><span class="step-badge amber">4</span><span>Publica o novo pin no local</span></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 7: DEMONSTRAÇÃO DISRUPTIVA (Bloco 4 · 1–2 min)
+         ================================================================ -->
+    <section class="slide" data-slide="6">
+      <div class="slide-inner">
+        <div class="demo-stage-card anim zoom" style="--d: 60ms;">
+          <div class="radar-ring"></div>
+          <div class="radar-ring r2"></div>
+          <div class="radar-ring r3"></div>
+
+          <div class="demo-content">
+            <span class="demo-badge">
+              <span class="live-dot"></span>
+              Demonstração · 1–2 min
+            </span>
+            <h2 class="hero-title">Praça Viva em Campo</h2>
+            <p class="big-lead">
+              A própria praça transformada em um espaço de informação, interação e colaboração.
+            </p>
+            <div class="demo-note-pill">
+              <i data-lucide="clapperboard" width="18" height="18"></i>
+              <span>Espaço reservado para a demonstração disruptiva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SLIDE 8: REFERÊNCIAS BIBLIOGRÁFICAS (ABNT NBR 6023)
+         ================================================================ -->
+    <section class="slide" data-slide="7">
+      <div class="slide-inner">
+        <div class="refs-card anim" style="--d: 60ms;">
+          <span class="eyebrow" style="margin-bottom: 12px;">
+            <i data-lucide="book-open" width="15" height="15"></i>
+            Referências · ABNT NBR 6023
+          </span>
+          <h2 class="slide-title" style="font-size: clamp(28px, 3vw, 38px); margin-bottom: 6px;">
+            Referências Bibliográficas
+          </h2>
+
+          <ul class="refs-list">
+            <li>
+              <strong>AZUMA, Ronald T.</strong> A survey of augmented reality. <em>Presence: Teleoperators and Virtual Environments</em>, Cambridge, v. 6, n. 4, p. 355–385, ago. 1997.
+            </li>
+            <li>
+              <strong>BARBOSA, Simone Diniz Junqueira; SILVA, Bruno Santana da.</strong> <em>Interação humano-computador</em>. Rio de Janeiro: Elsevier, 2010.
+            </li>
+            <li>
+              <strong>BILLINGHURST, Mark; CLARK, Adrian; LEE, Gun.</strong> A survey of augmented reality. <em>Foundations and Trends in Human–Computer Interaction</em>, Boston, v. 8, n. 2–3, p. 73–272, 2015.
+            </li>
+            <li>
+              <strong>GOOGLE.</strong> <em>Material Design 3</em>. Disponível em: https://m3.material.io/. Acesso em: 2 dez. 2026.
+            </li>
+            <li>
+              <strong>ROGERS, Yvonne; SHARP, Helen; PREECE, Jenny.</strong> <em>Design de interação</em>: além da interação humano-computador. 3. ed. Porto Alegre: Bookman, 2013.
+            </li>
+          </ul>
+
+          <div class="refs-footer">
+            <strong>Alice Guzas · Ana Luiza Romanini · Erik Vieira Suris · Guilherme Schneider Carvalho · Gustavo Fagundes Flores</strong>
+            <span>Experiência do Usuário — Escola Politécnica PUCRS · 2026/2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé de Navegação -->
+  <footer class="deck-bottombar">
+    <nav class="slide-dots" aria-label="Navegação por slides">
+      <button class="slide-dot is-active" data-goto="0"><span class="dot-pip"></span><span class="dot-label">Capa</span></button>
+      <button class="slide-dot" data-goto="1"><span class="dot-pip"></span><span class="dot-label">Praça Viva</span></button>
+      <button class="slide-dot" data-goto="2"><span class="dot-pip"></span><span class="dot-label">O que é RA</span></button>
+      <button class="slide-dot" data-goto="3"><span class="dot-pip"></span><span class="dot-label">Pilares RA</span></button>
+      <button class="slide-dot" data-goto="4"><span class="dot-pip"></span><span class="dot-label">Em Campo</span></button>
+      <button class="slide-dot" data-goto="5"><span class="dot-pip"></span><span class="dot-label">Interações</span></button>
+      <button class="slide-dot" data-goto="6"><span class="dot-pip"></span><span class="dot-label">Demo</span></button>
+      <button class="slide-dot" data-goto="7"><span class="dot-pip"></span><span class="dot-label">Referências</span></button>
+    </nav>
+
+    <div class="nav-actions">
+      <span id="slideCounter" class="slide-counter">1 / 8</span>
+      <button id="prevBtn" class="nav-btn" disabled>
+        <i data-lucide="chevron-left" width="16" height="16"></i>
+        Anterior
+      </button>
+      <button id="nextBtn" class="nav-btn primary">
+        Próximo
+        <i data-lucide="chevron-right" width="16" height="16"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
