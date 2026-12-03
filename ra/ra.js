@@ -287,12 +287,6 @@ async function initMindAR(THREE, MindARThree) {
 
   await mindar.start();
   mindar.renderer.setAnimationLoop(renderLoop);
-
-  // Toque direto nos objetos ou pins 3D sobre a câmera
-  mindar.renderer.domElement.addEventListener('pointerdown', (e) => {
-    const hit = findTappedTarget(e);
-    if (hit) openTargetSheet(hit);
-  });
 }
 
 function buildTargetOverlay(THREE, group, target) {
@@ -446,11 +440,37 @@ function findTappedTarget(e) {
   );
   raycaster.setFromCamera(ndc, camera);
 
+  // 1. Raycast 3D direto no card flutuante, holograma ou base
   for (const n of nodes) {
     if (!n.anchor.group.visible) continue;
     if (raycaster.intersectObjects(n.hitTargets, false).length) return n.target;
   }
-  return null;
+
+  // 2. Proximidade em tela (área de toque generosa para dedo no celular)
+  const visibleNodes = nodes.filter((n) => n.anchor.group.visible);
+  let closest = null;
+  let bestDist = 140;
+  const p = new THREE.Vector3();
+
+  for (const n of visibleNodes) {
+    for (const obj of [n.pin, n.beaconGroup]) {
+      obj.getWorldPosition(p);
+      p.project(camera);
+      const sx = ((p.x + 1) / 2) * rect.width + rect.left;
+      const sy = ((1 - p.y) / 2) * rect.height + rect.top;
+      const d = Math.hypot(e.clientX - sx, e.clientY - sy);
+      if (d < bestDist) {
+        bestDist = d;
+        closest = n.target;
+      }
+    }
+  }
+
+  // 3. Se só 1 plaquinha está visível e o usuário tocou na cena da câmera, abre direto
+  if (!closest && visibleNodes.length === 1) {
+    return visibleNodes[0].target;
+  }
+  return closest;
 }
 
 function captureVideoFrame() {
@@ -814,8 +834,22 @@ function bindUI() {
     show($('intro'));
   });
 
-  $('openTargetBtn').addEventListener('click', () => {
+  $('openTargetBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
     if (state.activeTarget) openTargetSheet(state.activeTarget);
+  });
+
+  // Card inteiro clicável (não só o botão)
+  $('foundCard').addEventListener('click', () => {
+    if (state.activeTarget) openTargetSheet(state.activeTarget);
+  });
+
+  // Toque em qualquer pin/holograma 3D sobre a câmera (funciona mesmo com o HUD sobreposto)
+  document.addEventListener('click', (e) => {
+    if ($('hud').hidden || !$('sheet').hidden) return;
+    if (e.target.closest('button, a, #foundCard, #sheet, #intro, #camError')) return;
+    const hit = findTappedTarget(e);
+    if (hit) openTargetSheet(hit);
   });
 
   $('fallbackIntroBtn').addEventListener('click', openFallbackSelector);
