@@ -19,8 +19,19 @@
     evento: 'evento-mutirao', voluntariado: 'vol-canteiros', comunidade: 'com-conversa',
   };
 
+  // notificações do modo tela cheia
+  var MAX_TOASTS = 5;
+  var TOAST = {
+    denuncia: { label: 'Denúncia', icon: 'triangle-alert' },
+    apoio: { label: 'Apoio', icon: 'thumbs-up' },
+    evento: { label: 'Evento', icon: 'calendar-days' },
+    voluntariado: { label: 'Voluntariado', icon: 'heart-handshake' },
+    comunidade: { label: 'Comunidade', icon: 'message-circle' },
+  };
+
   var started = false;
   var state = freshState();
+  var recent = [];
   var onChange = null;
 
   function freshState() { return { ups: 0, problems: [], ins: 0, vol: 0, com: 0 }; }
@@ -33,12 +44,23 @@
     else if (d.type === 'evento') state.ins += 1;
     else if (d.type === 'voluntariado') state.vol += 1;
     else state.com += 1;
-    if (onChange) onChange(TARGET_OF_TYPE[d.type] || 'com-conversa');
+    var item = { d: d, time: Date.now() };
+    recent.push(item);
+    if (recent.length > MAX_TOASTS) recent.shift();
+    if (onChange) onChange(TARGET_OF_TYPE[d.type] || 'com-conversa', item);
   });
   window.addEventListener('pv:objetos-reset', function () {
     state = freshState();
-    if (onChange) onChange(null);
+    recent = [];
+    if (onChange) onChange(null, null);
   });
+
+  function relTime(ms) {
+    var diff = (Date.now() - ms) / 1000;
+    if (diff < 50) return 'agora';
+    if (diff < 3600) return 'há ' + Math.max(1, Math.round(diff / 60)) + ' min';
+    return 'há ' + Math.floor(diff / 3600) + ' h';
+  }
 
   // "Mesa da Praça: Tampo rachado" → "Tampo rachado"
   function problemOf(title) {
@@ -122,6 +144,7 @@
       var vfov = camera.fov * Math.PI / 180;
       var hfov = 2 * Math.atan(Math.tan(vfov / 2) * camera.aspect);
       var d = Math.max(620 / Math.tan(hfov / 2), 560 / Math.tan(vfov / 2));
+      if (isFull) d *= 1.3; // tela cheia: folga para os cantos não saírem da tela enquanto gira
       var dir = camera.position.clone().sub(controls.target);
       if (dir.lengthSq() < 1) dir.set(0, Math.sin(50 * Math.PI / 180), Math.cos(50 * Math.PI / 180));
       dir.normalize().multiplyScalar(d);
@@ -183,12 +206,96 @@
       if (cardPin) renderCard();
     }
 
-    onChange = function (id) {
+    onChange = function (id, item) {
       refresh();
+      if (item) addToast(item, true);
+      else if (!id) toastList.innerHTML = '';
+      updateToastEmpty();
       if (!id || !targets[id]) return;
       praca.ping(POINTS[id].obj, POINTS[id].kind);
       setTimeout(function () { pins.flash(id); }, 60);
     };
+
+    // ---------------------------------------------------------------- modo tela cheia: só a praça + notificações
+    var full = document.createElement('div');
+    full.className = 'po-full';
+    full.hidden = true;
+    full.setAttribute('role', 'dialog');
+    full.setAttribute('aria-label', 'Praça da Turma em tela cheia');
+    full.innerHTML =
+      '<div class="po-full-stage"></div>' +
+      '<div class="po-full-top">' +
+        '<span class="po-full-title"><span class="live-dot"></span>Praça da Turma · ao vivo</span>' +
+        '<button class="po-full-exit" type="button">' + window.pracaIcon('x') + 'Sair <kbd>M</kbd></button>' +
+      '</div>' +
+      '<div class="po-full-side">' +
+        '<ol class="po-toasts" aria-live="polite"></ol>' +
+        '<div class="po-toasts-empty">' + window.pracaIcon('radio-tower') + '<span>Aguardando ações da turma…</span></div>' +
+      '</div>';
+    document.body.appendChild(full);
+    var fullStage = full.querySelector('.po-full-stage');
+    var toastList = full.querySelector('.po-toasts');
+    var toastEmpty = full.querySelector('.po-toasts-empty');
+    var marker = document.createComment('poCanvas');
+    var isFull = false;
+
+    function addToast(item, animate) {
+      var d = item.d || {};
+      var t = TOAST[d.type] || TOAST.comunidade;
+      var kind = TOAST[d.type] ? d.type : 'comunidade';
+      var li = document.createElement('li');
+      li.className = 'po-toast po-toast--' + kind + (animate ? ' is-new' : '');
+      li.innerHTML =
+        '<span class="po-toast-ico">' + window.pracaIcon(t.icon) + '</span>' +
+        '<div class="po-toast-body">' +
+          '<span class="po-toast-kind">' + esc(t.label) + ' · <span class="po-toast-time" data-time="' + item.time + '">' + relTime(item.time) + '</span></span>' +
+          '<strong>' + esc(d.title) + '</strong>' +
+          (d.detail ? '<p>' + esc(d.detail) + '</p>' : '') +
+          '<span class="po-toast-who">' + esc(d.author || 'Anônimo') + '</span>' +
+        '</div>';
+      toastList.prepend(li);
+      while (toastList.children.length > MAX_TOASTS) toastList.lastElementChild.remove();
+      if (animate) setTimeout(function () { li.classList.remove('is-new'); }, 2600);
+    }
+    function updateToastEmpty() { toastEmpty.hidden = toastList.children.length > 0; }
+
+    function enterFull() {
+      if (isFull) return;
+      isFull = true;
+      toastList.innerHTML = '';
+      recent.forEach(function (item) { addToast(item, false); });
+      updateToastEmpty();
+      host.parentNode.insertBefore(marker, host);
+      fullStage.appendChild(host);
+      full.hidden = false;
+      document.body.classList.add('po-full-open');
+    }
+    function exitFull() {
+      if (!isFull) return;
+      isFull = false;
+      marker.parentNode.insertBefore(host, marker);
+      marker.remove();
+      full.hidden = true;
+      document.body.classList.remove('po-full-open');
+    }
+
+    full.querySelector('.po-full-exit').addEventListener('click', exitFull);
+    var fullBtn = document.getElementById('poFullBtn');
+    if (fullBtn) fullBtn.addEventListener('click', enterFull);
+    document.addEventListener('keydown', function (e) {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement.tagName) >= 0) return;
+      if (e.key === 'Escape' && isFull) { exitFull(); return; }
+      if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var visible = slide && slide.classList.contains('is-active') && !(variant && variant.hidden);
+        if (isFull) exitFull();
+        else if (visible) enterFull();
+      }
+    });
+    setInterval(function () {
+      toastList.querySelectorAll('.po-toast-time').forEach(function (el) {
+        el.textContent = relTime(Number(el.getAttribute('data-time')));
+      });
+    }, 20000);
 
     // ---------------------------------------------------------------- cartão ao clicar num pin
     var card = document.createElement('div');
@@ -228,7 +335,7 @@
       var active = slide && slide.classList.contains('is-active') && !(variant && variant.hidden);
       if (active && !wasActive) praca.grow();
       wasActive = active;
-      if (!active) return;
+      if (!active) { exitFull(); return; } // mudou de slide com a tela cheia aberta
       fit();
       controls.update();
       praca.update(performance.now());
