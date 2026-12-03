@@ -156,5 +156,155 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   fullscreenBtn.addEventListener('click', toggleFullscreen);
 
+  setupLiveFeed();
   goToSlide(0);
 });
+
+/* --------------------------------------------------------------------------
+   Slide 7: painel ao vivo. As denúncias enviadas pelos celulares (página ar/)
+   chegam pelo ntfy.sh via Server-Sent Events. Configuração em ../ar/config.js.
+   -------------------------------------------------------------------------- */
+function setupLiveFeed() {
+  const cfg = window.PRACA_VIVA_DEMO;
+  const list = document.getElementById('feedList');
+  if (!cfg || !list) return;
+
+  const countEl = document.getElementById('feedCount');
+  const emptyEl = document.getElementById('feedEmpty');
+  const statusEl = document.getElementById('feedStatus');
+  const statusText = document.getElementById('feedStatusText');
+  const resetBtn = document.getElementById('feedReset');
+
+  const SINCE_KEY = `pv-demo-since:${cfg.topic}`;
+  const MAX_SESSION = 3 * 60 * 60; // depois de 3 h o painel recomeça sozinho
+  const seen = new Set();
+  let count = 0;
+  let source = null;
+
+  const nowSec = () => Math.floor(Date.now() / 1000);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } },
+  };
+
+  function sessionStart() {
+    const saved = Number(store.get(SINCE_KEY));
+    if (saved && nowSec() - saved < MAX_SESSION) return saved;
+    const start = nowSec();
+    store.set(SINCE_KEY, String(start));
+    return start;
+  }
+
+  function setStatus(kind, text) {
+    statusEl.className = `feed-status is-${kind}`;
+    statusText.textContent = text;
+  }
+
+  function relTime(t) {
+    const diff = nowSec() - t;
+    if (diff < 45) return 'agora';
+    if (diff < 3600) return `há ${Math.max(1, Math.round(diff / 60))} min`;
+    return `há ${Math.floor(diff / 3600)} h`;
+  }
+
+  function addReport(r, time) {
+    const cat = cfg.categories[r.cat] || cfg.categories.outro;
+
+    const li = document.createElement('li');
+    li.className = 'feed-item is-new';
+
+    const icon = document.createElement('div');
+    icon.className = `feed-icon tone-${cat.tone}`;
+    const i = document.createElement('i');
+    i.setAttribute('data-lucide', cat.icon);
+    i.setAttribute('width', '22');
+    i.setAttribute('height', '22');
+    icon.appendChild(i);
+
+    const body = document.createElement('div');
+    body.className = 'feed-body';
+    const top = document.createElement('div');
+    top.className = 'feed-top';
+    const title = document.createElement('strong');
+    title.textContent = cat.label;
+    const proto = document.createElement('span');
+    proto.className = 'feed-proto';
+    proto.textContent = `#${String(r.id || '').replace(/\D/g, '').slice(0, 6)}`;
+    top.append(title, proto);
+    body.appendChild(top);
+
+    const desc = String(r.desc || '').trim().slice(0, 140);
+    if (desc) {
+      const p = document.createElement('p');
+      p.className = 'feed-desc';
+      p.textContent = `“${desc}”`;
+      body.appendChild(p);
+    }
+
+    const who = String(r.name || '').trim().slice(0, 24) || 'Anônimo';
+    const meta = document.createElement('span');
+    meta.className = 'feed-meta';
+    meta.dataset.time = String(time);
+    meta.dataset.prefix = `${cfg.asset.name} ${cfg.asset.code} · ${who} · ${r.via === 'ar' ? 'via RA' : 'via QR code'}`;
+    meta.textContent = `${meta.dataset.prefix} · ${relTime(time)}`;
+    body.appendChild(meta);
+
+    li.append(icon, body);
+    list.prepend(li);
+    while (list.children.length > 30) list.lastElementChild.remove();
+    if (window.lucide) window.lucide.createIcons();
+    setTimeout(() => li.classList.remove('is-new'), 2600);
+
+    count += 1;
+    countEl.textContent = String(count);
+    countEl.classList.remove('bump');
+    void countEl.offsetWidth;
+    countEl.classList.add('bump');
+    emptyEl.hidden = true;
+  }
+
+  function handle(msg) {
+    if (!msg || msg.event !== 'message' || seen.has(msg.id)) return;
+    seen.add(msg.id);
+    let report;
+    try { report = JSON.parse(msg.message); } catch (e) { return; }
+    if (!report || report.v !== 1) return;
+    addReport(report, msg.time || nowSec());
+  }
+
+  function connect() {
+    if (source) source.close();
+    if (!('EventSource' in window)) {
+      setStatus('error', 'Sem tempo real');
+      return;
+    }
+    setStatus('connecting', 'Conectando…');
+    source = new EventSource(`${cfg.server}/${encodeURIComponent(cfg.topic)}/sse?since=${sessionStart()}`);
+    source.addEventListener('open', () => setStatus('live', 'Ao vivo'));
+    source.onmessage = (ev) => {
+      try { handle(JSON.parse(ev.data)); } catch (e) { /* mensagem inválida */ }
+    };
+    source.onerror = () => {
+      if (navigator.onLine === false) setStatus('error', 'Sem internet');
+      else setStatus('connecting', 'Reconectando…');
+    };
+  }
+
+  resetBtn.addEventListener('click', () => {
+    store.set(SINCE_KEY, String(nowSec()));
+    seen.clear();
+    count = 0;
+    countEl.textContent = '0';
+    list.innerHTML = '';
+    emptyEl.hidden = false;
+    connect();
+  });
+
+  setInterval(() => {
+    list.querySelectorAll('.feed-meta').forEach((m) => {
+      m.textContent = `${m.dataset.prefix} · ${relTime(Number(m.dataset.time))}`;
+    });
+  }, 20000);
+
+  connect();
+}
