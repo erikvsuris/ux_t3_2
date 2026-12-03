@@ -1996,6 +1996,60 @@ body {
   line-height: 1.45;
 }
 
+/* ---------- SLIDE 7, versão "objetos": praça em 3D no meio do painel ---------- */
+.slide-inner.po-inner {
+  max-width: 1760px;
+}
+
+.live-board.po-board {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(18px, 2vw, 30px);
+  height: min(900px, calc(100vh - 160px));
+  min-height: 0;
+  padding: clamp(20px, 2.4vw, 34px);
+}
+
+.po-board .live-left {
+  flex: 0 0 clamp(230px, 17vw, 300px);
+  min-width: 0;
+  gap: clamp(10px, 1.6vh, 18px);
+}
+
+.po-board .live-title {
+  font-size: clamp(28px, 2.6vw, 42px);
+}
+
+.po-board .live-qr-box img {
+  width: clamp(150px, 11vw, 196px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.po-board .live-steps li {
+  font-size: clamp(14px, 1.05vw, 17px);
+}
+
+.po-board .po-stage {
+  flex: 1.4 1 0;
+}
+
+.po-board .live-right {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.po-board .live-feed-wrap {
+  min-height: 0;
+  max-height: none;
+}
+
+@media (max-width: 1500px) {
+  .po-board .demo-badge { font-size: 12px; padding: 7px 13px; letter-spacing: 0.02em; white-space: nowrap; }
+  .po-board .live-kpis { grid-template-columns: repeat(2, 1fr); }
+  .po-board .kpi-box strong { font-size: 24px; }
+}
+
 /* ---------- Responsividade ---------- */
 @media (max-width: 1080px) {
   .live-board {

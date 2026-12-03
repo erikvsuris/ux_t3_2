@@ -387,6 +387,9 @@ function setupObjetosFeed() {
         <span class="feed-item-author">${escapeHtml(data.author || 'Anônimo')}</span>
       `;
       liveFeedList.prepend(li);
+
+      // a praça em 3D (src/demo-objetos3d.js) acende o ponto correspondente
+      window.dispatchEvent(new CustomEvent('pv:objetos', { detail: data }));
     }
 
     let es = null;
@@ -419,6 +422,7 @@ function setupObjetosFeed() {
         renderKpis();
         liveFeedList.innerHTML = '';
         if (liveFeedEmpty) liveFeedEmpty.hidden = false;
+        window.dispatchEvent(new CustomEvent('pv:objetos-reset'));
       });
     }
 

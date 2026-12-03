@@ -492,8 +492,8 @@
       </div>
 
       <!-- Versão "objetos" (Erik): plaquinhas nos objetos da sala → ra/ no celular → painel ao vivo -->
-      <div class="slide-inner" data-demo-variant="objetos" hidden>
-        <div class="live-board anim zoom" style="--d: 60ms;">
+      <div class="slide-inner po-inner" data-demo-variant="objetos" hidden>
+        <div class="live-board po-board anim zoom" style="--d: 60ms;">
           <!-- Coluna Esquerda: QR Code + 3 Passos -->
           <div class="live-left">
             <span class="demo-badge">
@@ -512,6 +512,22 @@
               <li><b>2</b><span>Aponte para as plaquinhas na sala</span></li>
               <li><b>3</b><span>Toque no pin e veja chegar aqui</span></li>
             </ol>
+          </div>
+
+          <!-- Coluna do Meio: praça em 3D; cada objeto da sala é um ponto dela (src/demo-objetos3d.js) -->
+          <div class="pd-stage po-stage">
+            <div class="pd-stage-head">
+              <span class="pd-stage-title"><i data-lucide="box" width="16" height="16"></i>Praça da Turma · ao vivo</span>
+            </div>
+            <div id="poCanvas" class="pd-canvas">
+              <div class="pd-canvas-fallback">Carregando a praça em 3D…</div>
+            </div>
+            <div class="pd-legend" aria-hidden="true">
+              <span><i class="pd-dot pd-dot--evento"></i>Evento</span>
+              <span><i class="pd-dot pd-dot--denuncia"></i>Denúncia</span>
+              <span><i class="pd-dot pd-dot--voluntariado"></i>Voluntariado</span>
+              <span><i class="pd-dot pd-dot--comunidade"></i>Comunidade</span>
+            </div>
           </div>
 
           <!-- Coluna Direita: KPIs + Feed ao Vivo -->
@@ -626,17 +642,21 @@
   <script src="../praca/scene.js"></script>
   <script src="../praca/pins.js"></script>
   <script src="demo-praca.js"></script>
+  <!-- Praça em 3D dentro da versão "objetos" -->
+  <script src="demo-objetos3d.js"></script>
   <script src="app.js"></script>
   <script type="module">
-    if (window.PRACA_DEMO_MODE_RESOLVED === 'praca') {
+    const mode = window.PRACA_DEMO_MODE_RESOLVED;
+    const demo = mode === 'praca' ? window.PracaDeckDemo : mode === 'objetos' ? window.PracaObjetos3D : null;
+    if (demo) {
       try {
         const THREE = await import('three');
         const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
         const { mergeGeometries } = await import('three/addons/utils/BufferGeometryUtils.js');
-        window.PracaDeckDemo.start(THREE, { OrbitControls, mergeGeometries });
+        demo.start(THREE, { OrbitControls, mergeGeometries });
       } catch (err) {
         console.error('Praça 3D: falha ao carregar o three.js', err);
-        window.PracaDeckDemo.fail();
+        demo.fail();
       }
     }
   </script>
