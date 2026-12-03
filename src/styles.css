@@ -655,16 +655,30 @@ body {
 }
 
 /* ---------- SLIDE 5: EXTENSÃO · PRAÇA VIVA EM CAMPO ---------- */
+.slide5-header {
+  max-width: none;
+  margin-bottom: 18px;
+}
+
+.slide5-header .eyebrow {
+  margin-bottom: 10px;
+}
+
+.slide5-header .slide-title {
+  margin-bottom: 0;
+  font-size: clamp(32px, 3.8vw, 50px);
+}
+
 .extension-stage {
   display: grid;
   grid-template-columns: auto auto 1fr;
-  gap: 30px;
+  gap: 28px;
   align-items: center;
 }
 
 .entry-phone {
   position: relative;
-  width: 296px;
+  width: clamp(210px, 32vh, 265px);
 }
 
 .entry-phone .phone-frame {
@@ -1593,7 +1607,7 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 36px 42px;
+  padding: 28px 38px;
   box-shadow: var(--shadow-md);
 }
 
@@ -1601,15 +1615,15 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-top: 22px;
+  gap: 11px;
+  margin-top: 16px;
 }
 
 .refs-list li {
-  font-size: 16.5px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.45;
   color: var(--ink);
-  padding-left: 20px;
+  padding-left: 16px;
   border-left: 3px solid var(--green-200);
 }
 

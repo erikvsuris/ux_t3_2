@@ -5,16 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#16481a" />
   <title>Praça Viva em Campo</title>
-  <script src="demo-mode.js"></script>
   <script>
-    // O QR code aponta para cá; seguimos para a demonstração ativa (demo-mode.js).
-    (function () {
-      var dirs = { objetos: 'ra/', praca: 'praca/', ar: 'ar/' };
-      var q = new URLSearchParams(location.search);
-      q.delete('demo');
-      var rest = q.toString();
-      location.replace(dirs[window.PRACA_DEMO_MODE_RESOLVED] + (rest ? '?' + rest : '') + location.hash);
-    })();
+    // A URL raiz abre diretamente a apresentação (src/), preservando parâmetros como ?demo=...
+    location.replace('src/' + location.search + location.hash);
   </script>
   <style>
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f6f8f6; font-family: system-ui, sans-serif; color: #171c18; }
@@ -24,10 +17,9 @@
 </head>
 <body>
   <main>
-    <p>Abrindo a demonstração do Praça Viva em Campo…</p>
-    <a href="ra/">Abrir os objetos da sala (RA)</a>
-    <a href="praca/">Abrir a praça em 3D</a>
-    <a href="ar/">Abrir a primeira versão (denúncia da mesa)</a>
+    <p>Abrindo a apresentação do Praça Viva em Campo…</p>
+    <a href="src/">Abrir apresentação</a>
+    <a href="demo/">Abrir demonstração RA (QR code)</a>
   </main>
 </body>
 </html>

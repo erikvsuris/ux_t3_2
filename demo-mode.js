@@ -2,7 +2,7 @@
      'objetos' → plaquinhas nos objetos da sala (versão do Erik, pasta ra/)
      'praca'   → praça em 3D (pins de eventos, denúncias, voluntariado e comunidade, pasta praca/)
      'ar'      → primeira versão (só a denúncia da mesa, pasta ar/)
-   Vale para o QR code (endereço raiz do site) e para o slide 7 da apresentação.
+   Vale para o QR code (/demo/) e para o slide 7 da apresentação (/src/).
    Para testar outra sem mudar este arquivo, acrescente ?demo=objetos, ?demo=praca ou ?demo=ar ao endereço. */
 window.PRACA_DEMO_MODE = 'objetos';
 

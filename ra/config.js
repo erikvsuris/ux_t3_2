@@ -4,7 +4,7 @@
 window.PRACA_VIVA_RA = {
   server: 'https://ntfy.sh',
   topic: 'pracaviva-t32-objetos-2026',
-  liveUrl: 'https://erikvsuris.github.io/ux_t3_2/',
+  liveUrl: 'https://erikvsuris.github.io/ux_t3_2/demo/',
   protocolPrefix: 'PV-2026-',
 
   /* 4 alvos físicos da sala (índices 0, 1, 2, 3 correspondem à ordem no target.mind) */
