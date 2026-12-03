@@ -334,7 +334,7 @@ function setupObjetosFeed() {
 
   if (RA_CFG && liveQrImg) {
     const targetUrl = RA_CFG.liveUrl;
-    liveQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=171c18&bgcolor=ffffff&data=${encodeURIComponent(targetUrl)}`;
+    liveQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=6&color=171c18&bgcolor=ffffff&data=${encodeURIComponent(targetUrl)}`;
     if (liveUrlLabel) {
       liveUrlLabel.textContent = targetUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
     }

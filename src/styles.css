@@ -2011,7 +2011,7 @@ body {
 }
 
 .po-board .live-left {
-  flex: 0 0 clamp(230px, 17vw, 300px);
+  flex: 0 0 clamp(270px, 21vw, 380px);
   min-width: 0;
   gap: clamp(10px, 1.6vh, 18px);
 }
@@ -2021,7 +2021,7 @@ body {
 }
 
 .po-board .live-qr-box img {
-  width: clamp(150px, 11vw, 196px);
+  width: clamp(170px, min(16vw, 100vh - 570px), 320px);
   height: auto;
   aspect-ratio: 1;
 }
@@ -2035,7 +2035,7 @@ body {
 }
 
 .po-board .live-right {
-  flex: 1 1 0;
+  flex: 0.8 1 0;
   min-width: 0;
 }
 
