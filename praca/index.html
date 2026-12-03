@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16481a" />
+  <title>Praça Viva em Campo · Praça em 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="pins.css" />
+  <link rel="stylesheet" href="praca.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" />
+  <script src="config.js"></script>
+  <script src="icons.js"></script>
+  <script src="mapa-objetos.js"></script>
+  <script src="sync.js"></script>
+  <script src="model.js"></script>
+  <script src="scene.js"></script>
+  <script src="pins.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- Palco 3D: câmera + RA (MindAR) ou a praça sobre a mesa (modo sem câmera) -->
+  <div id="stage" class="stage" aria-hidden="true"></div>
+  <div id="pinsHost" class="pins-host"></div>
+
+  <!-- 1. Abertura -->
+  <section id="intro" class="screen intro">
+    <div class="intro-inner">
+      <div class="brand">
+        <span class="brand-icon" data-icon="leaf"></span>
+        <span class="brand-name">Praça Viva</span>
+        <span class="brand-tag">Em Campo · RA</span>
+      </div>
+
+      <h1>Aponte a câmera e <span>a praça ganha vida.</span></h1>
+      <p class="lead">A plaquinha vira a Praça da Turma em 3D, com eventos, denúncias e mutirões no lugar onde acontecem. Cada poste, banco, lixeira ou vaso pode receber uma denúncia.</p>
+
+      <ol class="steps">
+        <li><b>1</b><span>Toque em <strong>Abrir câmera</strong></span></li>
+        <li><b>2</b><span>Aponte para o <strong>mapa da plaquinha</strong></span></li>
+        <li><b>3</b><span>Toque num <strong>pin</strong> ou em <strong>qualquer objeto</strong> da praça</span></li>
+      </ol>
+
+      <div class="legend legend--intro" aria-label="Tipos de pin">
+        <span class="legend-item"><i class="dot dot--evento"></i>Evento</span>
+        <span class="legend-item"><i class="dot dot--denuncia"></i>Denúncia</span>
+        <span class="legend-item"><i class="dot dot--voluntariado"></i>Voluntariado</span>
+        <span class="legend-item"><i class="dot dot--comunidade"></i>Comunidade</span>
+      </div>
+
+      <div class="intro-actions">
+        <button id="startBtn" class="btn primary big" type="button"><span data-icon="camera"></span>Abrir câmera</button>
+        <button id="boardBtn" class="btn ghost" type="button"><span data-icon="box"></span>Ver a praça sem câmera</button>
+      </div>
+
+      <p class="fineprint">A câmera só serve para reconhecer a plaquinha. Nenhuma imagem sai do seu celular.</p>
+    </div>
+  </section>
+
+  <!-- 2. Interface por cima da praça -->
+  <div id="hud" class="hud" hidden>
+    <div class="hud-top">
+      <span class="hud-pill"><span id="liveDot" class="live-dot is-connecting"></span><span id="modeLabel">Modo RA em Campo</span></span>
+      <button id="closeBtn" class="hud-icon-btn" type="button" aria-label="Voltar para o início"><span data-icon="x"></span></button>
+    </div>
+
+    <div id="reticle" class="reticle" aria-hidden="true">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="scanline"></span>
+    </div>
+
+    <div class="hud-bottom">
+      <p id="hint" class="hint" role="status">Aponte para o mapa da plaquinha</p>
+      <div id="hudLegend" class="legend legend--hud" aria-hidden="true">
+        <span class="legend-item"><i class="dot dot--evento"></i>Evento</span>
+        <span class="legend-item"><i class="dot dot--denuncia"></i>Denúncia</span>
+        <span class="legend-item"><i class="dot dot--voluntariado"></i>Voluntariado</span>
+        <span class="legend-item"><i class="dot dot--comunidade"></i>Comunidade</span>
+      </div>
+      <button id="switchBtn" class="link-btn" type="button">Não está conseguindo? Ver a praça sem câmera</button>
+    </div>
+  </div>
+
+  <!-- Carregando -->
+  <div id="loading" class="loading" hidden>
+    <div class="spinner"></div>
+    <p id="loadingText">Abrindo a câmera…</p>
+  </div>
+
+  <!-- 3. Folha inferior (detalhes do pin, denúncia, confirmação) -->
+  <div id="backdrop" class="backdrop" hidden></div>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-handle"></div>
+    <button id="sheetClose" class="icon-btn sheet-x" type="button" aria-label="Fechar"><span data-icon="x"></span></button>
+    <div id="sheetBody" class="sheet-body"></div>
+  </section>
+
+  <!-- Avisos (conquistas, desfazer, erros) -->
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Erro de câmera -->
+  <section id="camError" class="screen error" hidden>
+    <div class="intro-inner">
+      <span class="error-icon" data-icon="camera"></span>
+      <h1>Não conseguimos abrir a câmera</h1>
+      <p id="camErrorText" class="lead">Verifique se você permitiu o acesso à câmera.</p>
+      <ul class="tips">
+        <li>Abra o link no <strong>Chrome</strong> ou no <strong>Safari</strong>, não dentro do WhatsApp ou do Instagram.</li>
+        <li>Se o navegador perguntou, toque em <strong>Permitir</strong>.</li>
+      </ul>
+      <div class="intro-actions">
+        <button id="retryBtn" class="btn primary big" type="button">Tentar de novo</button>
+        <button id="errorBoardBtn" class="btn ghost" type="button"><span data-icon="box"></span>Ver a praça sem câmera</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

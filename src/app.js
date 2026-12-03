@@ -156,7 +156,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   fullscreenBtn.addEventListener('click', toggleFullscreen);
 
-  setupLiveFeed();
+  // Slide 7: mostra a versão da demonstração escolhida em ../demo-mode.js ('praca' ou 'ar')
+  const demoMode = window.PRACA_DEMO_MODE_RESOLVED || 'praca';
+  document.querySelectorAll('[data-demo-variant]').forEach((el) => {
+    el.hidden = el.getAttribute('data-demo-variant') !== demoMode;
+  });
+  if (demoMode === 'ar') setupLiveFeed();
   goToSlide(0);
 });
 
