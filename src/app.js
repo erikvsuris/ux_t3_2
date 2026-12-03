@@ -156,5 +156,113 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   fullscreenBtn.addEventListener('click', toggleFullscreen);
 
+  /* ======================================================================
+     Slide 7: Painel ao Vivo conectado via ntfy.sh (ra/config.js)
+     ====================================================================== */
+  const RA_CFG = window.PRACA_VIVA_RA;
+  const liveQrImg = document.getElementById('liveQrImg');
+  const liveUrlLabel = document.getElementById('liveUrlLabel');
+  const liveFeedList = document.getElementById('liveFeedList');
+  const liveFeedEmpty = document.getElementById('liveFeedEmpty');
+  const liveStatusText = document.getElementById('liveStatusText');
+  const liveResetBtn = document.getElementById('liveResetBtn');
+  const kpiDen = document.getElementById('kpiDen');
+  const kpiEv = document.getElementById('kpiEv');
+  const kpiVol = document.getElementById('kpiVol');
+  const kpiCom = document.getElementById('kpiCom');
+
+  if (RA_CFG && liveQrImg) {
+    const targetUrl = RA_CFG.liveUrl;
+    liveQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&color=171c18&bgcolor=ffffff&data=${encodeURIComponent(targetUrl)}`;
+    if (liveUrlLabel) {
+      liveUrlLabel.textContent = targetUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    }
+
+    const counts = { den: 0, ev: 0, vol: 0, com: 0 };
+    const seenIds = new Set();
+
+    function renderKpis() {
+      kpiDen.textContent = counts.den;
+      kpiEv.textContent = counts.ev;
+      kpiVol.textContent = counts.vol;
+      kpiCom.textContent = counts.com;
+    }
+
+    function labelForType(type) {
+      if (type === 'denuncia') return 'Denúncia';
+      if (type === 'apoio') return 'Apoio';
+      if (type === 'evento') return 'Evento';
+      if (type === 'voluntariado') return 'Voluntariado';
+      return 'Comunidade';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function pushFeedItem(id, data) {
+      if (id && seenIds.has(id)) return;
+      if (id) seenIds.add(id);
+
+      if (data.type === 'denuncia') counts.den += 1;
+      else if (data.type === 'evento') counts.ev += 1;
+      else if (data.type === 'voluntariado') counts.vol += 1;
+      else counts.com += 1;
+      renderKpis();
+
+      if (liveFeedEmpty) liveFeedEmpty.hidden = true;
+
+      const li = document.createElement('li');
+      li.className = 'feed-item';
+      li.innerHTML = `
+        <div>
+          <span class="feed-item-tag ${escapeHtml(data.type)}">${labelForType(data.type)}</span>
+          <strong>${escapeHtml(data.title)}</strong>
+          ${data.detail ? `<p>${escapeHtml(data.detail)}</p>` : ''}
+        </div>
+        <span class="feed-item-author">${escapeHtml(data.author || 'Anônimo')}</span>
+      `;
+      liveFeedList.prepend(li);
+    }
+
+    let es = null;
+    function connectLive() {
+      if (es) es.close();
+      const sseUrl = `${RA_CFG.server}/${encodeURIComponent(RA_CFG.topic)}/sse`;
+      es = new EventSource(sseUrl);
+      es.onopen = () => {
+        if (liveStatusText) liveStatusText.textContent = 'Conectado ao vivo';
+      };
+      es.onmessage = (ev) => {
+        try {
+          const envelope = JSON.parse(ev.data);
+          if (envelope.event !== 'message' || !envelope.message) return;
+          const payload = JSON.parse(envelope.message);
+          pushFeedItem(envelope.id, payload);
+        } catch { /* ignora mensagens não JSON */ }
+      };
+      es.onerror = () => {
+        if (liveStatusText) liveStatusText.textContent = 'Reconectando…';
+      };
+    }
+
+    if (liveResetBtn) {
+      liveResetBtn.addEventListener('click', () => {
+        counts.den = 0;
+        counts.ev = 0;
+        counts.vol = 0;
+        counts.com = 0;
+        renderKpis();
+        liveFeedList.innerHTML = '';
+        if (liveFeedEmpty) liveFeedEmpty.hidden = false;
+      });
+    }
+
+    connectLive();
+  }
+
   goToSlide(0);
 });

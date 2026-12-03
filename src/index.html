@@ -356,27 +356,56 @@
     </section>
 
     <!-- ================================================================
-         SLIDE 7: DEMONSTRAÇÃO DISRUPTIVA (Bloco 4 · 1–2 min)
+         SLIDE 7: DEMONSTRAÇÃO AO VIVO (OBJETOS FÍSICOS NA SALA)
          ================================================================ -->
     <section class="slide" data-slide="6">
       <div class="slide-inner">
-        <div class="demo-stage-card anim zoom" style="--d: 60ms;">
-          <div class="radar-ring"></div>
-          <div class="radar-ring r2"></div>
-          <div class="radar-ring r3"></div>
-
-          <div class="demo-content">
+        <div class="live-board anim zoom" style="--d: 60ms;">
+          <!-- Coluna Esquerda: QR Code + 3 Passos -->
+          <div class="live-left">
             <span class="demo-badge">
               <span class="live-dot"></span>
               Demonstração ao vivo
             </span>
-            <h2 class="hero-title">Praça Viva em Campo</h2>
-            <p class="big-lead">
-              A própria praça transformada em um espaço de informação, interação e colaboração.
-            </p>
-            <div class="demo-note-pill">
-              <i data-lucide="clapperboard" width="18" height="18"></i>
-              <span>Espaço reservado para a demonstração disruptiva</span>
+            <h2 class="live-title">Agora é <span>com vocês</span></h2>
+
+            <div class="live-qr-box">
+              <img id="liveQrImg" alt="QR code para abrir o Praça Viva em Campo no celular" />
+              <span id="liveUrlLabel" class="live-url">erikvsuris.github.io/ux_t3_2</span>
+            </div>
+
+            <ol class="live-steps">
+              <li><b>1</b><span>Escaneie o QR code no celular</span></li>
+              <li><b>2</b><span>Aponte para as plaquinhas na sala</span></li>
+              <li><b>3</b><span>Toque no pin e veja chegar aqui</span></li>
+            </ol>
+          </div>
+
+          <!-- Coluna Direita: KPIs + Feed ao Vivo -->
+          <div class="live-right">
+            <div class="live-right-head">
+              <div class="live-kpis">
+                <div class="kpi-box amber"><strong id="kpiDen">0</strong><span>Denúncias</span></div>
+                <div class="kpi-box blue"><strong id="kpiEv">0</strong><span>Inscrições</span></div>
+                <div class="kpi-box green"><strong id="kpiVol">0</strong><span>Voluntários</span></div>
+                <div class="kpi-box violet"><strong id="kpiCom">0</strong><span>Interações</span></div>
+              </div>
+              <div class="live-tools">
+                <span id="liveStatus" class="live-status"><span class="live-dot"></span><span id="liveStatusText">Conectando…</span></span>
+                <button id="liveResetBtn" class="live-reset-btn" type="button" title="Zerar contadores e feed">
+                  <i data-lucide="rotate-ccw" width="14" height="14"></i>
+                  Zerar
+                </button>
+              </div>
+            </div>
+
+            <div class="live-feed-wrap">
+              <ul id="liveFeedList" class="live-feed-list" aria-live="polite"></ul>
+              <div id="liveFeedEmpty" class="live-feed-empty">
+                <i data-lucide="scan-eye" width="42" height="42"></i>
+                <p>Aguardando interações da turma nos objetos da sala…</p>
+                <span>Mesa (Denúncia), Parede (Evento), Cadeira ou Lixeira (Voluntariado) e Luminária (Comunidade)</span>
+              </div>
             </div>
           </div>
         </div>
@@ -450,6 +479,7 @@
     </div>
   </footer>
 
+  <script src="../ra/config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
