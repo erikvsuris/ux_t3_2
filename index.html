@@ -7,12 +7,13 @@
   <title>Praça Viva em Campo</title>
   <script src="demo-mode.js"></script>
   <script>
-    // O QR code da plaquinha nova aponta para cá; seguimos para a demonstração ativa (demo-mode.js).
+    // O QR code aponta para cá; seguimos para a demonstração ativa (demo-mode.js).
     (function () {
+      var dirs = { objetos: 'ra/', praca: 'praca/', ar: 'ar/' };
       var q = new URLSearchParams(location.search);
       q.delete('demo');
       var rest = q.toString();
-      location.replace((window.PRACA_DEMO_MODE_RESOLVED === 'ar' ? 'ar/' : 'praca/') + (rest ? '?' + rest : ''));
+      location.replace(dirs[window.PRACA_DEMO_MODE_RESOLVED] + (rest ? '?' + rest : '') + location.hash);
     })();
   </script>
   <style>
@@ -24,8 +25,9 @@
 <body>
   <main>
     <p>Abrindo a demonstração do Praça Viva em Campo…</p>
+    <a href="ra/">Abrir os objetos da sala (RA)</a>
     <a href="praca/">Abrir a praça em 3D</a>
-    <a href="ar/">Abrir a versão anterior (denúncia da mesa)</a>
+    <a href="ar/">Abrir a primeira versão (denúncia da mesa)</a>
   </main>
 </body>
 </html>
