@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#16481a" />
+  <title>Praça Viva em Campo · RA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ar.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js" />
+  <script src="config.js"></script>
+  <script type="module" src="ar.js"></script>
+</head>
+<body>
+  <!-- Ícones (Lucide, ISC) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Palco da RA: vídeo da câmera + camada 3D (MindAR + three.js) -->
+  <div id="arStage" class="ar-stage" aria-hidden="true"></div>
+
+  <!-- 1. Abertura -->
+  <section id="intro" class="screen intro">
+    <div class="intro-inner">
+      <div class="brand">
+        <span class="brand-icon"><svg class="i"><use href="#i-leaf"/></svg></span>
+        <span class="brand-name">Praça Viva</span>
+        <span class="brand-tag">Em Campo · RA</span>
+      </div>
+
+      <h1>Viu um problema? <span>Aponte a câmera.</span></h1>
+      <p class="lead">Cada objeto da praça (poste, banco, lixeira, mesa…) tem uma plaquinha. O Praça Viva reconhece a plaquinha, identifica o objeto e já deixa a denúncia preenchida.</p>
+
+      <ol class="steps">
+        <li><b>1</b><span>Toque em <strong>Abrir câmera</strong></span></li>
+        <li><b>2</b><span>Aponte para o <strong>mapa da plaquinha</strong></span></li>
+        <li><b>3</b><span>Toque no <strong>pin</strong> e registre a denúncia</span></li>
+      </ol>
+
+      <div class="intro-actions">
+        <button id="startBtn" class="btn primary big" type="button">
+          <svg class="i"><use href="#i-camera"/></svg>
+          Abrir câmera
+        </button>
+        <button id="noCamIntroBtn" class="btn ghost" type="button">Registrar sem câmera</button>
+      </div>
+
+      <p class="fineprint">A câmera serve só para reconhecer a plaquinha. Nenhuma imagem sai do seu celular.</p>
+    </div>
+  </section>
+
+  <!-- 2. Interface sobre a câmera -->
+  <div id="hud" class="hud" hidden>
+    <div class="hud-top">
+      <span class="hud-pill"><span class="live-dot"></span>Modo RA em Campo</span>
+      <button id="closeArBtn" class="hud-icon-btn" type="button" aria-label="Fechar câmera">
+        <svg class="i"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div id="reticle" class="reticle" aria-hidden="true">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <span class="scanline"></span>
+    </div>
+
+    <div class="hud-bottom">
+      <p id="scanHint" class="scan-hint" role="status">Aponte para o mapa da plaquinha</p>
+
+      <div id="foundCard" class="found-card" hidden>
+        <div class="found-head">
+          <span id="foundIcon" class="found-icon"><svg class="i"><use href="#i-pin"/></svg></span>
+          <div class="found-text">
+            <span id="foundEyebrow" class="found-eyebrow">Objeto identificado</span>
+            <strong id="foundTitle" class="found-title"></strong>
+            <span id="foundSub" class="found-sub"></span>
+          </div>
+        </div>
+        <button id="reportBtn" class="btn primary" type="button">
+          <svg class="i"><use href="#i-alert"/></svg>
+          <span id="reportBtnLabel">Registrar denúncia</span>
+        </button>
+      </div>
+
+      <button id="noCamHudBtn" class="link-btn" type="button">Não está conseguindo? Registrar sem câmera</button>
+    </div>
+  </div>
+
+  <!-- Carregando -->
+  <div id="loading" class="loading" hidden>
+    <div class="spinner"></div>
+    <p id="loadingText">Abrindo a câmera…</p>
+  </div>
+
+  <!-- 3. Denúncia (folha inferior) -->
+  <div id="backdrop" class="backdrop" hidden></div>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-handle"></div>
+
+    <form id="reportForm" class="sheet-body" novalidate>
+      <div class="sheet-head">
+        <h2 id="sheetTitle">Registrar denúncia</h2>
+        <button id="sheetClose" class="icon-btn" type="button" aria-label="Fechar">
+          <svg class="i"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <div class="object-row">
+        <span class="object-icon"><svg class="i"><use href="#i-scan"/></svg></span>
+        <div>
+          <strong id="objName"></strong>
+          <span id="objVia" class="object-via"></span>
+        </div>
+      </div>
+
+      <figure id="photoWrap" class="photo" hidden>
+        <img id="photoImg" alt="Foto capturada pela câmera no momento do reconhecimento" />
+        <figcaption>Foto capturada no reconhecimento · fica só no seu celular</figcaption>
+      </figure>
+
+      <fieldset class="field">
+        <legend>O que aconteceu?</legend>
+        <div id="catChips" class="chips"></div>
+      </fieldset>
+
+      <label class="field">
+        <span class="label">Detalhes <em>(opcional)</em></span>
+        <textarea id="descInput" maxlength="140" rows="2" placeholder="Ex.: o tampo está rachado e solto"></textarea>
+      </label>
+
+      <label class="field">
+        <span class="label">Seu nome no telão <em>(opcional)</em></span>
+        <input id="nameInput" type="text" maxlength="24" autocomplete="given-name" placeholder="Anônimo" />
+      </label>
+
+      <p id="formError" class="form-error" role="alert" hidden></p>
+
+      <button id="submitBtn" class="btn primary big" type="submit" disabled>
+        <span id="submitLabel">Escolha o que aconteceu</span>
+      </button>
+    </form>
+
+    <div id="successView" class="sheet-body success" hidden>
+      <span class="success-icon"><svg class="i"><use href="#i-check"/></svg></span>
+      <h2>Denúncia publicada!</h2>
+      <p class="protocol">Protocolo <strong id="protocolText"></strong></p>
+      <p class="success-lead">Olhe para o telão: sua denúncia já aparece no painel ao vivo.</p>
+      <button id="backToArBtn" class="btn primary big" type="button">Voltar para a câmera</button>
+      <button id="anotherBtn" class="btn ghost" type="button">Registrar outra denúncia</button>
+    </div>
+  </section>
+
+  <!-- Erro de câmera -->
+  <section id="camError" class="screen error" hidden>
+    <div class="intro-inner">
+      <span class="error-icon"><svg class="i"><use href="#i-camera"/></svg></span>
+      <h1>Não conseguimos abrir a câmera</h1>
+      <p id="camErrorText" class="lead">Verifique se você permitiu o acesso à câmera.</p>
+      <ul class="tips">
+        <li>Abra o link no <strong>Chrome</strong> ou no <strong>Safari</strong>, não dentro do WhatsApp ou do Instagram.</li>
+        <li>Se o navegador perguntou, toque em <strong>Permitir</strong>.</li>
+      </ul>
+      <div class="intro-actions">
+        <button id="retryBtn" class="btn primary big" type="button">Tentar de novo</button>
+        <button id="noCamErrorBtn" class="btn ghost" type="button">Registrar sem câmera</button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

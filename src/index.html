@@ -8,7 +8,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../praca/pins.css" />
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="../demo-mode.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <!-- Barra Superior -->
@@ -356,27 +366,199 @@
     </section>
 
     <!-- ================================================================
-         SLIDE 7: DEMONSTRAÇÃO DISRUPTIVA (Bloco 4 · 1–2 min)
+         SLIDE 7: DEMONSTRAÇÃO AO VIVO (Bloco 4 · 1–2 min)
+         Três versões; a ativa é escolhida em ../demo-mode.js (ou ?demo=objetos / ?demo=praca / ?demo=ar):
+         · "objetos": QR → ra/ no celular → plaquinhas nos objetos da sala → ações aparecem aqui ao vivo
+         · "praca": QR → praca/ no celular → praça em 3D com pins → ações aparecem aqui ao vivo
+         · "ar":    QR → ar/ no celular → câmera reconhece a plaquinha → denúncia chega neste painel
          ================================================================ -->
     <section class="slide" data-slide="6">
-      <div class="slide-inner">
-        <div class="demo-stage-card anim zoom" style="--d: 60ms;">
-          <div class="radar-ring"></div>
-          <div class="radar-ring r2"></div>
-          <div class="radar-ring r3"></div>
-
-          <div class="demo-content">
+      <!-- Versão "praca": praça em 3D ao vivo -->
+      <div class="slide-inner live-inner" data-demo-variant="praca" hidden>
+        <div class="demo-stage-card pd-demo anim zoom" style="--d: 60ms;">
+          <div class="live-join pd-join">
             <span class="demo-badge">
               <span class="live-dot"></span>
               Demonstração ao vivo
             </span>
-            <h2 class="hero-title">Praça Viva em Campo</h2>
-            <p class="big-lead">
-              A própria praça transformada em um espaço de informação, interação e colaboração.
-            </p>
-            <div class="demo-note-pill">
-              <i data-lucide="clapperboard" width="18" height="18"></i>
-              <span>Espaço reservado para a demonstração disruptiva</span>
+            <h2 class="live-title">A praça <span>é de vocês</span></h2>
+            <div class="live-qr" role="img" aria-label="QR code que abre a praça em 3D no celular">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h29v29H0z"/><path stroke="#171c18" d="M0 0.5h7m3 0h2m1 0h7m2 0h7M0 1.5h1m5 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h2m4 0h2m1 0h1m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m3 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m1 0h5m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m4 0h7m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 7.5h1m4 0h4M0 8.5h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m1 0h2m3 0h1m2 0h1M0 9.5h2m1 0h3m1 0h2m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1M0 10.5h1m1 0h3m1 0h2m4 0h1m1 0h1m2 0h2m2 0h3m2 0h3M0 11.5h1m2 0h1m6 0h1m1 0h3m2 0h1m2 0h5m2 0h1M0 12.5h1m1 0h1m2 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h3m2 0h1m1 0h2M1 13.5h5m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1m1 0h1m2 0h1m2 0h1M1 14.5h1m2 0h4m2 0h1m2 0h1m2 0h2m2 0h1m1 0h4m1 0h2M2 15.5h2m1 0h1m3 0h4m2 0h3m2 0h1m1 0h4m1 0h1M1 16.5h1m4 0h3m1 0h1m6 0h1m1 0h4m2 0h1m1 0h2M1 17.5h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m5 0h1m2 0h2m1 0h1M0 18.5h1m2 0h1m2 0h1m1 0h1m1 0h1m3 0h1m3 0h1m2 0h2m4 0h2M1 19.5h1m1 0h1m1 0h1m1 0h1m1 0h6m1 0h3m4 0h1m1 0h1m1 0h1M0 20.5h1m2 0h4m1 0h1m1 0h1m3 0h2m1 0h1m2 0h5M8 21.5h1m2 0h2m1 0h3m3 0h1m3 0h1m1 0h3M0 22.5h7m6 0h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h2M0 23.5h1m5 0h1m4 0h1m3 0h1m1 0h2m1 0h1m3 0h2M0 24.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m1 0h2m1 0h5m2 0h2M0 25.5h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h1m7 0h1m1 0h3M0 26.5h1m1 0h3m1 0h1m1 0h6m3 0h1m3 0h1m1 0h3m2 0h1M0 27.5h1m5 0h1m2 0h1m2 0h1m2 0h7m5 0h1M0 28.5h7m1 0h3m1 0h2m3 0h1m1 0h2m2 0h2m2 0h2"/></svg>
+            </div>
+            <ol class="live-steps">
+              <li><b>1</b>Escaneie o QR code</li>
+              <li><b>2</b>Aponte a câmera para a plaquinha</li>
+              <li><b>3</b>Toque num pin ou num objeto</li>
+            </ol>
+          </div>
+
+          <div class="pd-stage">
+            <div class="pd-stage-head">
+              <span class="pd-stage-title"><i data-lucide="box" width="16" height="16"></i>Praça da Turma · ao vivo</span>
+              <div class="pd-toggle" role="group" aria-label="O que mostrar">
+                <button type="button" class="is-active" data-pd-view="3d">Praça 3D</button>
+                <button type="button" data-pd-view="plaque">Plaquinha</button>
+              </div>
+            </div>
+            <div id="pdCanvas" class="pd-canvas">
+              <div class="pd-canvas-fallback">Carregando a praça em 3D…</div>
+            </div>
+            <figure id="pdPlaque" class="pd-plaque" hidden>
+              <img src="../praca/plaquinha.png" alt="Plaquinha com o mapa da Praça da Turma, o alvo da Realidade Aumentada" />
+            </figure>
+            <div class="pd-legend" aria-hidden="true">
+              <span><i class="pd-dot pd-dot--evento"></i>Evento</span>
+              <span><i class="pd-dot pd-dot--denuncia"></i>Denúncia</span>
+              <span><i class="pd-dot pd-dot--voluntariado"></i>Voluntariado</span>
+              <span><i class="pd-dot pd-dot--comunidade"></i>Comunidade</span>
+            </div>
+          </div>
+
+          <div class="live-feed pd-feed">
+            <div class="pd-feed-head">
+              <div class="pd-kpis">
+                <div class="pd-kpi"><strong id="pdKpiDen">0</strong><span>Denúncias</span></div>
+                <div class="pd-kpi"><strong id="pdKpiUp">0</strong><span>Apoios</span></div>
+                <div class="pd-kpi"><strong id="pdKpiVol">0</strong><span>Voluntários</span></div>
+                <div class="pd-kpi"><strong id="pdKpiIns">0</strong><span>Inscrições</span></div>
+              </div>
+              <div class="pd-tools">
+                <span id="pdStatus" class="feed-status is-connecting"><span class="status-dot"></span><span id="pdStatusText">Conectando…</span></span>
+                <button id="pdReset" class="feed-reset" type="button" title="Zerar para todos: apaga as ações feitas na demonstração">
+                  <i data-lucide="rotate-ccw" width="13" height="13"></i>
+                  Zerar
+                </button>
+              </div>
+            </div>
+            <ul id="pdFeedList" class="feed-list" aria-live="polite"></ul>
+            <div id="pdFeedEmpty" class="feed-empty">
+              <div class="radar-ring"></div>
+              <div class="radar-ring r2"></div>
+              <div class="radar-ring r3"></div>
+              <i data-lucide="radio-tower" width="34" height="34"></i>
+              <p>Aguardando a primeira ação…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Versão "ar": só a denúncia da mesa (versão anterior) -->
+      <div class="slide-inner live-inner" data-demo-variant="ar" hidden>
+        <div class="demo-stage-card live-demo anim zoom" style="--d: 60ms;">
+          <div class="live-join">
+            <span class="demo-badge">
+              <span class="live-dot"></span>
+              Demonstração ao vivo
+            </span>
+            <h2 class="live-title">Agora é <span>com vocês</span></h2>
+            <div class="live-qr" role="img" aria-label="QR code que abre a demonstração no celular">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h29v29H0z"/><path stroke="#171c18" d="M0 0.5h7m2 0h1m1 0h1m1 0h7m2 0h7M0 1.5h1m5 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m2 0h2m3 0h3m1 0h3m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m3 0h3m2 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h2m2 0h1m1 0h6m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 7.5h2m2 0h2m1 0h4M0 8.5h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1M1 9.5h3m1 0h1m2 0h1m4 0h5m2 0h1m1 0h1m2 0h1m2 0h1M1 10.5h1m1 0h1m1 0h7m1 0h2m2 0h2m2 0h3m2 0h3M0 11.5h1m1 0h3m4 0h1m1 0h1m1 0h1m3 0h1m2 0h5m2 0h1M0 12.5h3m1 0h5m4 0h2m2 0h2m1 0h3m2 0h1m1 0h2M0 13.5h1m1 0h1m1 0h2m2 0h1m3 0h1m7 0h1m1 0h1m2 0h1m2 0h1M1 14.5h1m4 0h3m2 0h3m2 0h2m2 0h1m1 0h4m1 0h2M1 15.5h4m7 0h6m2 0h1m1 0h4m1 0h1M0 16.5h3m1 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h4m2 0h1m1 0h2M5 17.5h1m2 0h2m2 0h1m3 0h1m5 0h1m2 0h2m1 0h1M0 18.5h1m1 0h1m2 0h2m1 0h1m1 0h4m4 0h1m2 0h2m4 0h2M1 19.5h2m4 0h3m1 0h1m4 0h3m4 0h1m1 0h1m1 0h1M0 20.5h1m1 0h1m1 0h4m1 0h1m5 0h1m1 0h1m2 0h5M8 21.5h2m1 0h3m1 0h2m3 0h1m3 0h1m1 0h3M0 22.5h7m2 0h1m2 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h2M0 23.5h1m5 0h1m2 0h2m2 0h3m1 0h2m1 0h1m3 0h2m1 0h1M0 24.5h1m1 0h3m1 0h1m1 0h1m5 0h2m1 0h2m1 0h5M0 25.5h1m1 0h3m1 0h1m2 0h3m1 0h2m1 0h1m7 0h1m1 0h3M0 26.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m3 0h1m1 0h3m2 0h1M0 27.5h1m5 0h1m5 0h1m2 0h7m5 0h1M0 28.5h7m1 0h4m1 0h2m2 0h1m1 0h2m2 0h2m2 0h2"/></svg>
+            </div>
+            <ol class="live-steps">
+              <li><b>1</b>Escaneie o QR code</li>
+              <li><b>2</b>Aponte a câmera para a plaquinha</li>
+              <li><b>3</b>Toque no pin e registre</li>
+            </ol>
+          </div>
+
+          <figure class="live-plaque">
+            <img src="../ar/plaquinha.png" alt="Plaquinha da mesa PV-0142 com o mapa da praça, alvo da Realidade Aumentada" />
+          </figure>
+
+          <div class="live-feed">
+            <div class="feed-head">
+              <div>
+                <span class="feed-label">Denúncias recebidas</span>
+                <strong id="feedCount" class="feed-count">0</strong>
+              </div>
+              <div class="feed-tools">
+                <span id="feedStatus" class="feed-status is-connecting"><span class="status-dot"></span><span id="feedStatusText">Conectando…</span></span>
+                <button id="feedReset" class="feed-reset" type="button" title="Zerar o painel e ignorar denúncias anteriores">
+                  <i data-lucide="rotate-ccw" width="13" height="13"></i>
+                  Zerar
+                </button>
+              </div>
+            </div>
+            <ul id="feedList" class="feed-list" aria-live="polite"></ul>
+            <div id="feedEmpty" class="feed-empty">
+              <div class="radar-ring"></div>
+              <div class="radar-ring r2"></div>
+              <div class="radar-ring r3"></div>
+              <i data-lucide="radio-tower" width="34" height="34"></i>
+              <p>Aguardando a primeira denúncia…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Versão "objetos" (Erik): plaquinhas nos objetos da sala → ra/ no celular → painel ao vivo -->
+      <div class="slide-inner po-inner" data-demo-variant="objetos" hidden>
+        <div class="live-board po-board anim zoom" style="--d: 60ms;">
+          <!-- Coluna Esquerda: QR Code + 3 Passos -->
+          <div class="live-left">
+            <span class="demo-badge">
+              <span class="live-dot"></span>
+              Demonstração ao vivo
+            </span>
+            <h2 class="live-title">Agora é <span>com vocês</span></h2>
+
+            <div class="live-qr-box">
+              <img id="liveQrImg" alt="QR code para abrir o Praça Viva em Campo no celular" />
+              <span id="liveUrlLabel" class="live-url">erikvsuris.github.io/ux_t3_2</span>
+            </div>
+
+            <ol class="live-steps">
+              <li><b>1</b><span>Escaneie o QR code no celular</span></li>
+              <li><b>2</b><span>Aponte para as plaquinhas na sala</span></li>
+              <li><b>3</b><span>Toque no pin e veja chegar aqui</span></li>
+            </ol>
+          </div>
+
+          <!-- Coluna do Meio: praça em 3D; cada objeto da sala é um ponto dela (src/demo-objetos3d.js) -->
+          <div class="pd-stage po-stage">
+            <div class="pd-stage-head">
+              <span class="pd-stage-title"><i data-lucide="box" width="16" height="16"></i>Praça da Turma · ao vivo</span>
+              <button id="poFullBtn" class="po-full-btn" type="button" title="Mostrar só a praça e as notificações (tecla M)">
+                <i data-lucide="maximize-2" width="14" height="14"></i>
+                Tela cheia <kbd>M</kbd>
+              </button>
+            </div>
+            <div id="poCanvas" class="pd-canvas">
+              <div class="pd-canvas-fallback">Carregando a praça em 3D…</div>
+            </div>
+            <div class="pd-legend" aria-hidden="true">
+              <span><i class="pd-dot pd-dot--evento"></i>Evento</span>
+              <span><i class="pd-dot pd-dot--denuncia"></i>Denúncia</span>
+              <span><i class="pd-dot pd-dot--voluntariado"></i>Voluntariado</span>
+              <span><i class="pd-dot pd-dot--comunidade"></i>Comunidade</span>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: KPIs + Feed ao Vivo -->
+          <div class="live-right">
+            <div class="live-right-head">
+              <div class="live-kpis">
+                <div class="kpi-box amber"><strong id="kpiDen">0</strong><span>Denúncias</span></div>
+                <div class="kpi-box blue"><strong id="kpiEv">0</strong><span>Inscrições</span></div>
+                <div class="kpi-box green"><strong id="kpiVol">0</strong><span>Voluntários</span></div>
+                <div class="kpi-box violet"><strong id="kpiCom">0</strong><span>Interações</span></div>
+              </div>
+              <div class="live-tools">
+                <span id="liveStatus" class="live-status"><span class="live-dot"></span><span id="liveStatusText">Conectando…</span></span>
+                <button id="liveResetBtn" class="live-reset-btn" type="button" title="Zerar contadores e feed">
+                  <i data-lucide="rotate-ccw" width="14" height="14"></i>
+                  Zerar
+                </button>
+              </div>
+            </div>
+
+            <div class="live-feed-wrap">
+              <ul id="liveFeedList" class="live-feed-list" aria-live="polite"></ul>
+              <div id="liveFeedEmpty" class="live-feed-empty">
+                <i data-lucide="scan-eye" width="42" height="42"></i>
+                <p>Aguardando interações da turma nos objetos da sala…</p>
+                <span>Mesa (Denúncia), Parede (Evento), Cadeira ou Lixeira (Voluntariado) e Luminária (Comunidade)</span>
+              </div>
             </div>
           </div>
         </div>
@@ -450,6 +632,37 @@
     </div>
   </footer>
 
+  <!-- Versão "objetos" do slide 7 (Erik) -->
+  <script src="../ra/config.js"></script>
+  <!-- Versão "ar" do slide 7 -->
+  <script src="../ar/config.js"></script>
+  <!-- Versão "praca" do slide 7 (praça em 3D) -->
+  <script src="../praca/config.js"></script>
+  <script src="../praca/icons.js"></script>
+  <script src="../praca/mapa-objetos.js"></script>
+  <script src="../praca/mapa-textura.js"></script>
+  <script src="../praca/sync.js"></script>
+  <script src="../praca/model.js"></script>
+  <script src="../praca/scene.js"></script>
+  <script src="../praca/pins.js"></script>
+  <script src="demo-praca.js"></script>
+  <!-- Praça em 3D dentro da versão "objetos" -->
+  <script src="demo-objetos3d.js"></script>
   <script src="app.js"></script>
+  <script type="module">
+    const mode = window.PRACA_DEMO_MODE_RESOLVED;
+    const demo = mode === 'praca' ? window.PracaDeckDemo : mode === 'objetos' ? window.PracaObjetos3D : null;
+    if (demo) {
+      try {
+        const THREE = await import('three');
+        const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+        const { mergeGeometries } = await import('three/addons/utils/BufferGeometryUtils.js');
+        demo.start(THREE, { OrbitControls, mergeGeometries });
+      } catch (err) {
+        console.error('Praça 3D: falha ao carregar o three.js', err);
+        demo.fail();
+      }
+    }
+  </script>
 </body>
 </html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 Plaquinhas de Alta Detecção MindAR (Praça Viva)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --green: #2e7d32;
+      --bg: #f4f6f4;
+      --ink: #171c18;
+      --muted: #556058;
+      --border: #dfe5df;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 28px;
+    }
+
+    .toolbar {
+      max-width: 1100px;
+      margin: 0 auto 24px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .toolbar p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 64ch;
+      line-height: 1.45;
+    }
+
+    .toolbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn.primary { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .btn:hover { opacity: 0.92; }
+
+    .cards-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .plaque-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .plaque-wrap canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid #d5dcd5;
+      display: block;
+    }
+
+    .plaque-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .plaque-meta strong { color: var(--ink); }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar, .plaque-meta { display: none !important; }
+      .cards-grid { max-width: none; display: block; }
+      .plaque-wrap {
+        border: none;
+        padding: 0;
+        page-break-after: always;
+        break-after: page;
+        height: 100vh;
+        justify-content: center;
+      }
+      .plaque-wrap:last-child { page-break-after: auto; break-after: auto; }
+      .plaque-wrap canvas { max-width: 170mm; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div>
+      <h1>4 Plaquinhas de Alta Detecção MindAR (Praça Viva)</h1>
+      <p>
+        Textura artística densa e <strong>100% exclusiva por placa</strong> (centenas de pontos de contraste para o MindAR travar rápido mesmo na horizontal ou via webcam), mantendo visual limpo e sem texto repetitivo.<br />
+        Baixe os 4 PNGs → compile em ordem (<code>0, 1, 2, 3</code>) no
+        <a href="https://hiukim.github.io/mind-ar-js-doc/tools/compile" target="_blank" rel="noopener">Compilador MindAR</a>
+        → salve como <code>ra/targets.mind</code>.
+      </p>
+    </div>
+    <div class="toolbar-actions">
+      <button id="downloadAllBtn" class="btn primary" type="button">Baixar 4 PNGs</button>
+      <button id="printBtn" class="btn" type="button">Imprimir A4</button>
+      <a class="btn" href="index.html">Abrir Demo RA</a>
+    </div>
+  </header>
+
+  <main id="grid" class="cards-grid"></main>
+
+  <script>
+    const CFG = window.PRACA_VIVA_RA;
+    const S = 900;
+    const canvases = [];
+
+    function mulberry32(seed) {
+      return function () {
+        let t = (seed += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    /* Placa 0: MESA / DENÚNCIA — Textura de madeira + ladrilhos angulares + marcas de reparo + alerta */
+    function drawDenuncia(ctx) {
+      const rng = mulberry32(1009);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillRect(0, 0, S, S);
+
+      // Mosaico denso de polígonos angulares em tons âmbar/marrom/preto (muitos keypoints FAST)
+      const cols = ['#f59e0b', '#d97706', '#92400e', '#451a03', '#fbbf24', '#1c1917'];
+      for (let i = 0; i < 110; i++) {
+        const x = rng() * S;
+        const y = rng() * S;
+        const r = 18 + rng() * 44;
+        const sides = 3 + Math.floor(rng() * 3);
+        const rot = rng() * Math.PI * 2;
+        ctx.fillStyle = cols[Math.floor(rng() * cols.length)];
+        ctx.beginPath();
+        for (let s = 0; s < sides; s++) {
+          const a = rot + (s * Math.PI * 2) / sides;
+          const px = x + Math.cos(a) * r;
+          const py = y + Math.sin(a) * r;
+          s === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#fffbeb';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+
+      // Grande triângulo central limpo para leitura humana
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(450, 155);
+      ctx.lineTo(725, 650);
+      ctx.lineTo(175, 650);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = 22;
+      ctx.strokeStyle = '#1c1917';
+      ctx.stroke();
+
+      ctx.fillStyle = '#d97706';
+      ctx.fillRect(425, 310, 50, 175);
+      ctx.beginPath();
+      ctx.arc(450, 555, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Faixa limpa no rodapé
+      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(46, 738, S - 92, 114);
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('MESA PV-0142', 82, 812);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('DENÚNCIA', S - 82, 808);
+      ctx.textAlign = 'left';
+    }
+
+    /* Placa 1: PAREDE / EVENTO — Textura de bandeirinhas, estrelas e confetes azuis */
+    function drawEvento(ctx) {
+      const rng = mulberry32(4099);
+      ctx.fillStyle = '#dbeafe';
+      ctx.fillRect(0, 0, S, S);
+
+      // Centenas de confetes, estrelas e barras inclinadas em azul/marinho/ciano
+      const cols = ['#1e3a8a', '#1d63b8', '#2563eb', '#0284c7', '#0f172a', '#38bdf8'];
+      for (let i = 0; i < 120; i++) {
+        const x = rng() * S;
+        const y = rng() * S;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rng() * Math.PI);
+        ctx.fillStyle = cols[Math.floor(rng() * cols.length)];
+        if (i % 3 === 0) {
+          // Estrela de 4 pontas (altíssimo contraste de cantos)
+          const r1 = 22 + rng() * 28;
+          const r2 = r1 * 0.38;
+          ctx.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const r = k % 2 === 0 ? r1 : r2;
+            const a = (k * Math.PI) / 4;
+            k === 0 ? ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else if (i % 3 === 1) {
+          // Retângulo com recorte branco
+          const w = 36 + rng() * 44;
+          const h = 16 + rng() * 24;
+          ctx.fillRect(-w / 2, -h / 2, w, h);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-w / 4, -h / 4, w / 2, h / 2);
+        } else {
+          // Cruz / sinal de mais
+          const l = 28 + rng() * 32;
+          ctx.fillRect(-l / 2, -6, l, 12);
+          ctx.fillRect(-6, -l / 2, 12, l);
+        }
+        ctx.restore();
+      }
+
+      // Emblema de calendário central limpo
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 20;
+      ctx.beginPath();
+      ctx.roundRect(210, 195, 480, 440, 36);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#1d63b8';
+      ctx.fillRect(220, 205, 460, 110);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 44px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('EVENTO NA PRAÇA', 450, 276);
+
+      // Grade interna do calendário
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 3; c++) {
+          ctx.fillStyle = (r === 1 && c === 1) ? '#2563eb' : '#e2e8f0';
+          ctx.fillRect(268 + c * 130, 360 + r * 118, 104, 88);
+        }
+      }
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(46, 738, S - 92, 114);
+      ctx.fillStyle = '#60a5fa';
+      ctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('PAREDE PV-EV01', 82, 812);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('EVENTO', S - 82, 808);
+      ctx.textAlign = 'left';
+    }
+
+    /* Placa 2: CADEIRA / VOLUNTARIADO — Textura botânica densa (folhas, brotos, pedrinhas) */
+    function drawVoluntariado(ctx) {
+      const rng = mulberry32(7919);
+      ctx.fillStyle = '#dcfce7';
+      ctx.fillRect(0, 0, S, S);
+
+      // Textura botânica rica (folhas com nervuras + sementes + losangos)
+      const cols = ['#14532d', '#166534', '#2e7d32', '#16a34a', '#052e16', '#4ade80'];
+      for (let i = 0; i < 115; i++) {
+        const x = rng() * S;
+        const y = rng() * S;
+        const sz = 22 + rng() * 44;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rng() * Math.PI * 2);
+        ctx.fillStyle = cols[Math.floor(rng() * cols.length)];
+        // Folha pontuda
+        ctx.beginPath();
+        ctx.moveTo(-sz, 0);
+        ctx.quadraticCurveTo(0, -sz * 0.7, sz, 0);
+        ctx.quadraticCurveTo(0, sz * 0.7, -sz, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#f0fdf4';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-sz * 0.8, 0);
+        ctx.lineTo(sz * 0.8, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Círculo central limpo com broto/folha
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(450, 415, 225, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 22;
+      ctx.strokeStyle = '#052e16';
+      ctx.stroke();
+
+      ctx.fillStyle = '#2e7d32';
+      ctx.beginPath();
+      ctx.moveTo(350, 515);
+      ctx.quadraticCurveTo(335, 290, 575, 270);
+      ctx.quadraticCurveTo(585, 495, 350, 515);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.moveTo(360, 505);
+      ctx.lineTo(545, 305);
+      ctx.stroke();
+
+      ctx.fillStyle = '#052e16';
+      ctx.fillRect(46, 738, S - 92, 114);
+      ctx.fillStyle = '#4ade80';
+      ctx.font = '800 46px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('CUIDADO PV-VOL1', 82, 812);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('VOLUNTARIADO', S - 82, 808);
+      ctx.textAlign = 'left';
+    }
+
+    /* Placa 3: LUMINÁRIA / COMUNIDADE — Constelação densa de nós, conexões e hexágonos roxos */
+    function drawComunidade(ctx) {
+      const rng = mulberry32(9973);
+      ctx.fillStyle = '#f3e8ff';
+      ctx.fillRect(0, 0, S, S);
+
+      // Rede de nós e linhas (altíssima densidade de junções únicas)
+      const pts = [];
+      for (let i = 0; i < 65; i++) {
+        pts.push({ x: 30 + rng() * (S - 60), y: 30 + rng() * (S - 180) });
+      }
+      ctx.strokeStyle = '#6d28d9';
+      ctx.lineWidth = 5;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+          if (d < 155) {
+            ctx.beginPath();
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      const cols = ['#3b0764', '#581c87', '#6d28d9', '#9333ea', '#1e1b4b', '#c084fc'];
+      pts.forEach((p, idx) => {
+        const r = 14 + (idx % 4) * 8;
+        ctx.fillStyle = cols[idx % cols.length];
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Balão de conversa central limpo
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#3b0764';
+      ctx.lineWidth = 22;
+      ctx.beginPath();
+      ctx.roundRect(195, 225, 510, 320, 56);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#6d28d9';
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.arc(330 + i * 120, 385, 36, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(46, 738, S - 92, 114);
+      ctx.fillStyle = '#d8b4fe';
+      ctx.font = '800 48px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('MURAL PV-COM1', 82, 812);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('COMUNIDADE', S - 82, 808);
+      ctx.textAlign = 'left';
+    }
+
+    const painters = [drawDenuncia, drawEvento, drawVoluntariado, drawComunidade];
+
+    function downloadCanvas(canvas, filename) {
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }
+
+    const grid = document.getElementById('grid');
+    CFG.targets.forEach((t, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'plaque-wrap';
+
+      const c = document.createElement('canvas');
+      c.width = S;
+      c.height = S;
+      painters[idx](c.getContext('2d'));
+      canvases.push({ canvas: c, filename: `alvo-${t.index}-${t.id}.png` });
+
+      const meta = document.createElement('div');
+      meta.className = 'plaque-meta';
+      meta.innerHTML = `<span><strong>Alvo ${t.index}</strong> (${t.code}): ${t.objectName} (${t.roomHint})</span>`;
+
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.type = 'button';
+      btn.textContent = 'Baixar PNG';
+      btn.addEventListener('click', () => downloadCanvas(c, `alvo-${t.index}-${t.id}.png`));
+      meta.appendChild(btn);
+
+      wrap.appendChild(c);
+      wrap.appendChild(meta);
+      grid.appendChild(wrap);
+    });
+
+    document.getElementById('downloadAllBtn').addEventListener('click', () => {
+      canvases.forEach((item, i) => {
+        setTimeout(() => downloadCanvas(item.canvas, item.filename), i * 250);
+      });
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
